@@ -43,9 +43,6 @@ secret:
 # -- Hostname for the Traefik IngressRoute. No IngressRoute is rendered when empty.
 domain: ""
 
-# -- Traefik IngressClass that serves the IngressRoute (spec.ingressClassName). Omitted when empty.
-ingressClassName: traefik-internal
-
 config:
   # -- kubernetes.yaml content.
   kubernetes:

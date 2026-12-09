@@ -1,6 +1,6 @@
 # homepage
 
-![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.11.0](https://img.shields.io/badge/AppVersion-1.11.0-informational?style=flat-square)
+![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.11.0](https://img.shields.io/badge/AppVersion-1.11.0-informational?style=flat-square)
 
 gethomepage.dev dashboard with Kubernetes service discovery and a Traefik IngressRoute
 
@@ -13,7 +13,7 @@ Consumed from git by tag (no Helm repository). Argo CD source:
 ```yaml
 repoURL: https://github.com/Gilk260/helm-homepage
 path: .
-targetRevision: v0.2.0
+targetRevision: v0.1.0
 ```
 
 Dashboard content is declared as maps under `config.services`, `config.bookmarks` and
@@ -41,7 +41,6 @@ writable `/app/config`), and a config hash annotation restarts the pod on change
 | domain | string | `""` | Hostname for the Traefik IngressRoute. No IngressRoute is rendered when empty. |
 | image.repository | string | `"ghcr.io/gethomepage/homepage"` | Homepage image repository. |
 | image.tag | string | `"v1.11.0"` | Homepage image tag. |
-| ingressClassName | string | `"traefik-internal"` | Traefik IngressClass that serves the IngressRoute (spec.ingressClassName). Omitted when empty. |
 | initResources | object | `{"limits":{"cpu":"100m","memory":"64Mi"},"requests":{"cpu":"10m","memory":"16Mi"}}` | Resources of the copy-config init container. |
 | resources | object | `{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"10m","memory":"64Mi"}}` | Homepage container resources. |
 | secret.annotations | object | `{}` | Extra annotations on the ServiceAccount token Secret. |
