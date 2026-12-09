@@ -5,6 +5,9 @@ metadata:
   name: {{ include "homepage.name" . }}
   namespace: {{ .Release.Namespace }}
 spec:
+  {{- with .Values.ingressClassName }}
+  ingressClassName: {{ . }}
+  {{- end }}
   entryPoints:
     - websecure
   routes:

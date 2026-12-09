@@ -20,6 +20,30 @@ tests:
           path: spec.routes[0].services[0].port
           value: 3000
 
+  - it: sets ingressClassName to traefik-internal by default
+    template: templates/ingressroute.yaml
+    asserts:
+      - equal:
+          path: spec.ingressClassName
+          value: traefik-internal
+
+  - it: uses the configured ingressClassName
+    template: templates/ingressroute.yaml
+    set:
+      ingressClassName: traefik-external
+    asserts:
+      - equal:
+          path: spec.ingressClassName
+          value: traefik-external
+
+  - it: omits ingressClassName when empty
+    template: templates/ingressroute.yaml
+    set:
+      ingressClassName: ""
+    asserts:
+      - notExists:
+          path: spec.ingressClassName
+
   - it: groups bookmarks by their group field
     template: templates/configmap.yaml
     asserts:
