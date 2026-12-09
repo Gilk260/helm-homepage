@@ -25,6 +25,13 @@ spec:
       automountServiceAccountToken: true
       dnsPolicy: ClusterFirst
       enableServiceLinks: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
         - name: copy-config
           image: busybox:1.36
@@ -32,6 +39,12 @@ spec:
             - sh
             - -c
             - cp /config-source/* /app/config/
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           resources:
             {{- toYaml .Values.initResources | nindent 12 }}
           volumeMounts:
@@ -45,14 +58,10 @@ spec:
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities:
               drop:
                 - ALL
-            runAsNonRoot: true
-            runAsUser: 1000
-            runAsGroup: 1000
-            seccompProfile:
-              type: RuntimeDefault
           env:
             - name: MY_POD_IP
               valueFrom:
@@ -79,6 +88,11 @@ spec:
               name: homepage-config
             - mountPath: /app/config/logs
               name: logs
+            # writable paths under the read-only root filesystem
+            - mountPath: /app/.next/cache
+              name: next-cache
+            - mountPath: /tmp
+              name: tmp
       volumes:
         - name: homepage-config-source
           configMap:
@@ -86,4 +100,8 @@ spec:
         - name: homepage-config
           emptyDir: {}
         - name: logs
+          emptyDir: {}
+        - name: next-cache
+          emptyDir: {}
+        - name: tmp
           emptyDir: {}
